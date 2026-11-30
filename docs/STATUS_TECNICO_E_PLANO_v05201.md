@@ -21,14 +21,14 @@ Não foram localizados manifestos/fontes típicos de aplicação web na árvore,
 5. Cabeçalho %PDF- não equivale a validação estrutural completa.
 6. Testar uploads, substituição, caminhos malformados e tentativas cross-tenant.
 7. Automatizar concorrência com timeout e asserts.
-8. Não gastar esforço extraindo os arquivos compactados: eles não contêm código-fonte.
+8. Não gastar esforço extraindo os arquivos compactados: eles não contêm código-fonte. Usar o protótipo Python como referência funcional.
 
 ## Próximas etapas
-1. Considerar os PDFs como documentação de referência; arquivos compactados não são fonte de código.
+1. Usar o protótipo Python como referência do fluxo funcional; PDFs como documentação complementar; não procurar código-fonte nos arquivos compactados.
 2. Consolidar contrato de dados e matriz de permissões por papel.
 3. Executar migrations/testes em Supabase local isolado.
 4. Corrigir defeitos e ampliar automação.
-5. Criar a base web/PWA: não foi localizado código-fonte de frontend nos materiais fornecidos.
+5. Criar a base web/PWA a partir dos requisitos e do fluxo validado no protótipo Python; não há frontend de produção reutilizável localizado.
 6. Implementar autenticação, multiempresa, clientes, catálogo e motor financeiro determinístico.
 7. Implementar orçamentos, versões, PDF e aprovação.
 8. Integrar IA para extração de escopo, sem delegar cálculos financeiros à IA.
