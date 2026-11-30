@@ -5,9 +5,9 @@
 **Status:** revisão estática em andamento; não aprovado para produção.
 
 ## Estado comprovado
-A árvore versionada contém migrations SQL v0.5.19/v0.5.20, Edge Function, testes SQL, roteiro de concorrência, script Storage/Edge Function, documentos e arquivo-fonte compactado do projeto (.7z). O ZIP foi retirado do escopo de inventário por conter os mesmos arquivos já apresentados no PDF.
+A árvore versionada contém migrations SQL v0.5.19/v0.5.20, Edge Function, testes SQL, roteiro de concorrência, script Storage/Edge Function, documentos e arquivos de referência. Os arquivos compactados mencionados não contêm código-fonte; o ZIP foi retirado do escopo por duplicar o conteúdo do PDF.
 
-Não foram localizados manifestos/fontes típicos de aplicação web na árvore, como \`package.json\`, \`src/app\`, \`src/pages\`, \`vite.config.*\` ou \`next.config.*\`. Isso não prova que estejam ausentes do arquivo-fonte .7z, que ainda precisa ser extraído e inventariado. O ZIP não é uma pendência: conforme confirmação do responsável pelo projeto, seu conteúdo é idêntico ao PDF.
+Não foram localizados manifestos/fontes típicos de aplicação web na árvore, como \`package.json\`, \`src/app\`, \`src/pages\`, \`vite.config.*\` ou \`next.config.*\`. O responsável pelo projeto confirmou que o material compactado não contém código-fonte. Portanto, não há motivo para extrair o .7z à procura de frontend.
 
 ## Correções desta revisão
 - Teste de permissões ampliado para verificar colunas sensíveis negadas e colunas comerciais permitidas.
@@ -21,14 +21,14 @@ Não foram localizados manifestos/fontes típicos de aplicação web na árvore,
 5. Cabeçalho %PDF- não equivale a validação estrutural completa.
 6. Testar uploads, substituição, caminhos malformados e tentativas cross-tenant.
 7. Automatizar concorrência com timeout e asserts.
-8. Extrair/inventariar exclusivamente o arquivo-fonte .7z antes de decidir se há frontend reutilizável. Não gastar esforço no ZIP duplicado do PDF.
+8. Não gastar esforço extraindo os arquivos compactados: eles não contêm código-fonte.
 
 ## Próximas etapas
-1. Inventariar exclusivamente o arquivo-fonte .7z e comparar com a especificação; desconsiderar o ZIP duplicado do PDF.
+1. Considerar os PDFs como documentação de referência; arquivos compactados não são fonte de código.
 2. Consolidar contrato de dados e matriz de permissões por papel.
 3. Executar migrations/testes em Supabase local isolado.
 4. Corrigir defeitos e ampliar automação.
-5. Estabelecer base web/PWA caso não exista no arquivo-fonte.
+5. Criar a base web/PWA: não foi localizado código-fonte de frontend nos materiais fornecidos.
 6. Implementar autenticação, multiempresa, clientes, catálogo e motor financeiro determinístico.
 7. Implementar orçamentos, versões, PDF e aprovação.
 8. Integrar IA para extração de escopo, sem delegar cálculos financeiros à IA.
