@@ -5,9 +5,9 @@
 **Status:** revisão estática em andamento; não aprovado para produção.
 
 ## Estado comprovado
-A árvore versionada contém migrations SQL v0.5.19/v0.5.20, Edge Function, testes SQL, roteiro de concorrência, script Storage/Edge Function, documentos e arquivo compactado do projeto.
+A árvore versionada contém migrations SQL v0.5.19/v0.5.20, Edge Function, testes SQL, roteiro de concorrência, script Storage/Edge Function, documentos e arquivo-fonte compactado do projeto (.7z). O ZIP foi retirado do escopo de inventário por conter os mesmos arquivos já apresentados no PDF.
 
-Não foram localizados manifestos/fontes típicos de aplicação web na árvore, como \`package.json\`, \`src/app\`, \`src/pages\`, \`vite.config.*\` ou \`next.config.*\`. Isso não prova que estejam ausentes do arquivo compactado, que ainda precisa ser extraído e inventariado.
+Não foram localizados manifestos/fontes típicos de aplicação web na árvore, como \`package.json\`, \`src/app\`, \`src/pages\`, \`vite.config.*\` ou \`next.config.*\`. Isso não prova que estejam ausentes do arquivo-fonte .7z, que ainda precisa ser extraído e inventariado. O ZIP não é uma pendência: conforme confirmação do responsável pelo projeto, seu conteúdo é idêntico ao PDF.
 
 ## Correções desta revisão
 - Teste de permissões ampliado para verificar colunas sensíveis negadas e colunas comerciais permitidas.
@@ -21,10 +21,10 @@ Não foram localizados manifestos/fontes típicos de aplicação web na árvore,
 5. Cabeçalho %PDF- não equivale a validação estrutural completa.
 6. Testar uploads, substituição, caminhos malformados e tentativas cross-tenant.
 7. Automatizar concorrência com timeout e asserts.
-8. Extrair/inventariar o arquivo compactado antes de decidir se há frontend reutilizável.
+8. Extrair/inventariar exclusivamente o arquivo-fonte .7z antes de decidir se há frontend reutilizável. Não gastar esforço no ZIP duplicado do PDF.
 
 ## Próximas etapas
-1. Inventariar o arquivo compactado e comparar com a especificação.
+1. Inventariar exclusivamente o arquivo-fonte .7z e comparar com a especificação; desconsiderar o ZIP duplicado do PDF.
 2. Consolidar contrato de dados e matriz de permissões por papel.
 3. Executar migrations/testes em Supabase local isolado.
 4. Corrigir defeitos e ampliar automação.
