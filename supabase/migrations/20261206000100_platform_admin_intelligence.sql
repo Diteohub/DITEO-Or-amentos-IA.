@@ -95,30 +95,60 @@ ALTER TABLE public.supplier_categories ENABLE ROW LEVEL SECURITY;
 CREATE POLICY service_areas_read_active ON public.service_areas
   FOR SELECT TO authenticated USING (active = TRUE);
 
-CREATE POLICY company_service_areas_tenant ON public.company_service_areas
-  FOR ALL TO authenticated
-  USING (public.is_company_member(company_id))
+CREATE POLICY company_service_areas_select ON public.company_service_areas
+  FOR SELECT TO authenticated USING (public.is_company_member(company_id));
+CREATE POLICY company_service_areas_insert ON public.company_service_areas
+  FOR INSERT TO authenticated WITH CHECK (public.has_min_role(company_id, 'manager'));
+CREATE POLICY company_service_areas_update ON public.company_service_areas
+  FOR UPDATE TO authenticated
+  USING (public.has_min_role(company_id, 'manager'))
   WITH CHECK (public.has_min_role(company_id, 'manager'));
+CREATE POLICY company_service_areas_delete ON public.company_service_areas
+  FOR DELETE TO authenticated USING (public.has_min_role(company_id, 'manager'));
 
-CREATE POLICY company_categories_tenant ON public.company_categories
-  FOR ALL TO authenticated
-  USING (public.is_company_member(company_id))
+CREATE POLICY company_categories_select ON public.company_categories
+  FOR SELECT TO authenticated USING (public.is_company_member(company_id));
+CREATE POLICY company_categories_insert ON public.company_categories
+  FOR INSERT TO authenticated WITH CHECK (public.has_min_role(company_id, 'manager'));
+CREATE POLICY company_categories_update ON public.company_categories
+  FOR UPDATE TO authenticated
+  USING (public.has_min_role(company_id, 'manager'))
   WITH CHECK (public.has_min_role(company_id, 'manager'));
+CREATE POLICY company_categories_delete ON public.company_categories
+  FOR DELETE TO authenticated USING (public.has_min_role(company_id, 'manager'));
 
-CREATE POLICY catalog_item_categories_tenant ON public.catalog_item_categories
-  FOR ALL TO authenticated
-  USING (public.is_company_member(company_id))
+CREATE POLICY catalog_item_categories_select ON public.catalog_item_categories
+  FOR SELECT TO authenticated USING (public.is_company_member(company_id));
+CREATE POLICY catalog_item_categories_insert ON public.catalog_item_categories
+  FOR INSERT TO authenticated WITH CHECK (public.has_min_role(company_id, 'manager'));
+CREATE POLICY catalog_item_categories_update ON public.catalog_item_categories
+  FOR UPDATE TO authenticated
+  USING (public.has_min_role(company_id, 'manager'))
   WITH CHECK (public.has_min_role(company_id, 'manager'));
+CREATE POLICY catalog_item_categories_delete ON public.catalog_item_categories
+  FOR DELETE TO authenticated USING (public.has_min_role(company_id, 'manager'));
 
-CREATE POLICY customer_categories_tenant ON public.customer_categories
-  FOR ALL TO authenticated
-  USING (public.is_company_member(company_id))
+CREATE POLICY customer_categories_select ON public.customer_categories
+  FOR SELECT TO authenticated USING (public.is_company_member(company_id));
+CREATE POLICY customer_categories_insert ON public.customer_categories
+  FOR INSERT TO authenticated WITH CHECK (public.has_min_role(company_id, 'manager'));
+CREATE POLICY customer_categories_update ON public.customer_categories
+  FOR UPDATE TO authenticated
+  USING (public.has_min_role(company_id, 'manager'))
   WITH CHECK (public.has_min_role(company_id, 'manager'));
+CREATE POLICY customer_categories_delete ON public.customer_categories
+  FOR DELETE TO authenticated USING (public.has_min_role(company_id, 'manager'));
 
-CREATE POLICY supplier_categories_tenant ON public.supplier_categories
-  FOR ALL TO authenticated
-  USING (public.is_company_member(company_id))
+CREATE POLICY supplier_categories_select ON public.supplier_categories
+  FOR SELECT TO authenticated USING (public.is_company_member(company_id));
+CREATE POLICY supplier_categories_insert ON public.supplier_categories
+  FOR INSERT TO authenticated WITH CHECK (public.has_min_role(company_id, 'manager'));
+CREATE POLICY supplier_categories_update ON public.supplier_categories
+  FOR UPDATE TO authenticated
+  USING (public.has_min_role(company_id, 'manager'))
   WITH CHECK (public.has_min_role(company_id, 'manager'));
+CREATE POLICY supplier_categories_delete ON public.supplier_categories
+  FOR DELETE TO authenticated USING (public.has_min_role(company_id, 'manager'));
 
 GRANT SELECT ON public.service_areas TO authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.company_service_areas TO authenticated;
